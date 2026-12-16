@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# Avíspate: The Game of Barranquilla's Roots
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**English** · [Español](README.es.md)
 
-Currently, two official plugins are available:
+Interactive web experience about the intercultural roots of Barranquilla, Colombia. Visitors go through a guided journey (welcome, sign-up, context, rules, game and thanks) and play a card game of 40 trivia questions about immigration, gastronomy, music, dances and traditions of the city.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live site:** <https://valeriaflorezs.github.io/avispate/>
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Step-by-step journey** with a progress bar: welcome, sign-up form, context video, rules, game and closing.
+- **Card game:** 40 cards, each with a short verse, a question and four options; animated box opening, card stack and card flip.
+- **Mascot videos** for the welcome and the closing.
+- Sign-up and feedback through embedded Microsoft Forms.
 
-## Expanding the Oxlint configuration
+## Tech stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+React 19 · TypeScript · Vite · Framer Motion · Anime.js · Oxlint · GitHub Actions · GitHub Pages
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting started
+
+```bash
+npm install
+npm run dev      # local development
+npm run build    # production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Every push to `main` builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`).
+
+## Project structure
+
+```
+src/
+├── App.tsx          # step navigation
+├── steps.ts         # step order and labels
+├── components/      # one component per step, plus cards, progress bar and mascot video
+├── data/cards.ts    # the 40 trivia cards
+└── hooks/, lib/     # reveal animation and asset paths
+public/assets/video/ # mascot videos
+```
+
+## Author
+
+**Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
